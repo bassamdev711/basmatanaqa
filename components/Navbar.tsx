@@ -9,6 +9,7 @@ import { useCart } from "./CartProvider";
 import SearchModal from "./SearchModal";
 import { useCartAnimation } from "./CartAnimationProvider";
 import NotificationBadge from "./NotificationBadge";
+import PwaInstallButton from "./PwaInstallButton";
 
 export default function Navbar({
   storeName = 'شهرزاد',
@@ -111,6 +112,7 @@ export default function Navbar({
 
         {/* Actions & Mobile Menu Toggle */}
         <div className="flex items-center gap-2.5 md:gap-4 relative z-50">
+          <PwaInstallButton variant="navbar" storeName={storeName} />
           <Link 
             href="/track" 
             className="text-accent hover:text-surface transition-colors hidden sm:block" 
@@ -233,6 +235,13 @@ export default function Navbar({
             >
               إنشاء حساب جديد
             </Link>
+            <div className="pt-2">
+              <PwaInstallButton
+                variant="mobileMenu"
+                storeName={storeName}
+                onAfterClick={() => setIsMobileMenuOpen(false)}
+              />
+            </div>
           </motion.div>
         </div>
       </motion.div>

@@ -102,6 +102,7 @@ import AnnouncementBar from "@/components/AnnouncementBar";
 import VisitorTracker from "@/components/VisitorTracker";
 import SplashScreen from "@/components/SplashScreen";
 import MobileBottomNav from "@/components/MobileBottomNav";
+import { PwaInstallProvider } from "@/components/PwaInstallProvider";
 
 export default async function RootLayout({
   children,
@@ -151,20 +152,22 @@ export default async function RootLayout({
         <VisitorTracker />
         <CurrencyProvider currency={currency}>
           <ToastProvider>
-            <ConfirmProvider>
-              <CartAnimationProvider>
-                <CheckoutProvider>
-                  <CartProvider>
-                    <FavoritesProvider>
-                      <AnnouncementBar />
-                      {children}
-                      <MobileBottomNav />
+            <PwaInstallProvider storeName={store.name}>
+              <ConfirmProvider>
+                <CartAnimationProvider>
+                  <CheckoutProvider>
+                    <CartProvider>
+                      <FavoritesProvider>
+                        <AnnouncementBar />
+                        {children}
+                        <MobileBottomNav />
 
-                    </FavoritesProvider>
-                  </CartProvider>
-                </CheckoutProvider>
-              </CartAnimationProvider>
-            </ConfirmProvider>
+                      </FavoritesProvider>
+                    </CartProvider>
+                  </CheckoutProvider>
+                </CartAnimationProvider>
+              </ConfirmProvider>
+            </PwaInstallProvider>
           </ToastProvider>
         </CurrencyProvider>
       </body>

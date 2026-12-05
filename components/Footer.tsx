@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Send, AtSign, MapPin, Phone, Mail, Clock } from "lucide-react";
 import prisma from "@/lib/prisma";
+import PwaInstallButton from "./PwaInstallButton";
 
 const InstagramIcon = (props: React.SVGProps<SVGSVGElement> & { size?: number }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width={props.size || 18} height={props.size || 18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
@@ -153,6 +154,7 @@ export default async function Footer({
                 </a>
               )}
             </div>
+            <PwaInstallButton variant="footer" storeName={storeName} />
           </div>
 
           <div>
